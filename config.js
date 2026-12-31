@@ -24,7 +24,7 @@ window.WISH = {
     three:    "photos/3.jpg",
     last:     "photos/last.jpg"       // the heart on the fireworks page
   },
-  captions: ["dancing all night", "hug me tight", "flowers for you"],
+  captions: ["this close, always", "on the grass with you", "you, being cute"],
 
   // Leave empty for the built-in music box (Auld Lang Syne).
   // For your own song, put it in the "music" folder and write "music/song.mp3".
