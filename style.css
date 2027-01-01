@@ -88,3 +88,4 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fx{z-i
 .pol.tall .ph{aspect-ratio:3/4}
 #spot iframe{display:block;border-radius:12px;color-scheme:normal}#spot{margin-bottom:calc(1.5*var(--u))}[hidden]{display:none!important}
 @media(orientation:portrait){.letter{height:calc(124*var(--u))}.more{font-size:calc(3.1*var(--u))}}
+@media(orientation:portrait){.imag{font-size:calc(7.4*var(--u));white-space:nowrap}}

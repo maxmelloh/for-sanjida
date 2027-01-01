@@ -53,7 +53,7 @@ page('song','paper',1,
  I([88,56,28],[24,121,42],'Play','btn light',0,'button','id="play"')+
  I([6,56,22],[4,122,18],ART.grey)+I([132,58,22],[68,122,18],ART.cat)+B([63,78,34],[26,140,38],'Continue','pictures')),
 page('pictures','paper',1,
- I([8,5,90],[6,6,78],'Our pictures','bold s8',0,'h2')+
+ I([8,5,90],[6,6,78],'In my imagination','bold s8 imag',0,'h2')+
  I([10,24,40],[4,24,40],pol('one','night',W.captions[0]),'pol',-5)+I([60,17,40],[45,50,40],pol('two','hug',W.captions[1]),'pol',3)+I([110,23,40],[5,84,42],pol('three','flowers',W.captions[2]),'pol',-2)+
  I([20,20,20],[12,20,20],'','tape',-9)+I([70,14,20],[56,47,20],'','tape b',5)+I([120,19,20],[14,81,20],'','tape g',-4)+
  I([132,74,20],[58,118,22],ART.camera,'',8)+B([63,79,34],[26,144,38],'Continue','memories')),
