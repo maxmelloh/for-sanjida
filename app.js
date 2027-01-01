@@ -128,7 +128,8 @@ if(W.spotify&&!own){
    c.addListener('playback_update',({data:d})=>{
     if(ac&&!d.isPaused){ac.suspend()}
     playing=!d.isPaused;frac=d.duration?d.position/d.duration:0;mark();
-    if(playing&&!jumped&&d.duration){jumped=true;if(d.duration>31000&&d.position<W.songStart*1000)c.seek(W.songStart)}})})};
+    // Spotify ignores a jump sent before the sound starts, so ask again until it lands.
+    if(playing&&!jumped&&d.duration){if(d.duration<=31000||d.position>=W.songStart*1000-300)jumped=true;else if(d.position>0)c.seek(W.songStart)}})})};
  const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.head.append(s)}
 async function toggle(){if(spot){spot.togglePlay();return}playing=!playing;
  if(own){try{playing?await own.play():own.pause()}catch{playing=false;$('#tune').textContent='Song file not found. Check config.js'}}

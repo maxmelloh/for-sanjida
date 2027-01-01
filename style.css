@@ -86,5 +86,5 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fx{z-i
 .letter{height:calc(70*var(--u));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9c1430 transparent;padding-bottom:calc(11*var(--u))}
 .more{z-index:2;padding:calc(.9*var(--u)) 0;border-radius:99px;background:#f8dfe3;color:#7d0d24;font-weight:600;font-size:calc(2.1*var(--u));text-align:center;pointer-events:none;transition:opacity .25s}.more.gone{opacity:0!important;animation:none}
 .pol.tall .ph{aspect-ratio:3/4}
-#spot{margin-bottom:calc(1.5*var(--u))}[hidden]{display:none!important}
+#spot iframe{display:block;border-radius:12px;color-scheme:normal}#spot{margin-bottom:calc(1.5*var(--u))}[hidden]{display:none!important}
 @media(orientation:portrait){.letter{height:calc(124*var(--u))}.more{font-size:calc(3.1*var(--u))}}
