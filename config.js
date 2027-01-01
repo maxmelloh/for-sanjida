@@ -29,7 +29,7 @@ window.WISH = {
     january:  "photos/january.jpg",   // the calendar page
     one:      "photos/1.jpg",         // the "Our pictures" page
     two:      "photos/2.jpg",
-    three:    "photos/3.jpg",
+    three:    "photos/cute.jpg",
     four:     "photos/april.jpg",     // the "More of us" page
     five:     "photos/collage.jpg",
     six:      "photos/road.jpg",
