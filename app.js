@@ -25,7 +25,7 @@ page('gift','gingham',0,
 page('letter','paper',1,
  I([8,8,24],[5,4,22],ART.tulips,'',-10)+
  I([28,34,40],[27,114,30],ART.cat)+I([6,58,22],[64,120,22],ART.bear,'',-6)+
- I([78,8,74],[6,20,78],`<h2 class="serif s6">Dear ${esc(W.shortName)},</h2>${W.letter.map(p=>`<p>${esc(p)}</p>`).join('')}<div class="hand s6 blue" style="margin-top:3%">${esc(W.fromShort)}</div>`,'card letter',1)+
+ I([78,8,74],[6,20,78],`<h2 class="serif s6">${esc(W.letterTitle)}</h2>${W.letter.map(p=>`<p>${esc(p)}</p>`).join('')}<div class="hand s6 blue" style="margin-top:3%">${esc(W.fromShort)}</div>`,'card letter',0,'div','id="letterCard" tabindex="0" role="region" aria-label="Your letter"')+I([101,75,28],[29,137,34],'Scroll to read more','more',0,'div','id="more" aria-hidden="true"')+
  I([98,5,34],[28,17,34],'','tape',-1)+I([143,3,12],[74,8,12],ART.heart,'',14)+
  B([98,81,34],[26,148,38],'Continue','ask')),
 page('ask','gingham',0,
@@ -48,15 +48,20 @@ page('january','paper',1,
  I([138,42,18],[70,118,15],ART.tulips,'',8)+B([20,80,34],[26,147,38],'Continue','song')),
 page('song','paper',1,
  I([30,5,100],[5,8,80],'A song for you','serif s8 c',0,'h2')+
- I([20,20,50],[14,28,62],ART.vinyl,'rec',0,'button','id="rec" aria-label="Play or pause the song"')+I([58,18,22],[66,24,20],`<div class="arm">${ART.arm}</div>`)+
- I([88,28,58],[8,98,74],`<div class="bold s6" id="tune">Auld Lang Syne</div><div class="hand s4 blue" style="margin:3% 0 6%">Press play, close your eyes, think of us.</div><div class="bar"><i id="prog"></i></div>`)+
+ I([20,20,50],[17,25,56],ART.vinyl,'rec',0,'button','id="rec" aria-label="Play or pause the song"')+I([58,18,22],[66,24,20],`<div class="arm">${ART.arm}</div>`)+
+ I([88,24,58],[8,84,74],`<div id="spot" hidden><div></div></div><div class="bold s6" id="tune">Auld Lang Syne</div><div class="hand s4 blue" style="margin:3% 0 6%">Press play, close your eyes, think of us.</div><div class="bar"><i id="prog"></i></div>`)+
  I([88,56,28],[24,121,42],'Play','btn light',0,'button','id="play"')+
  I([6,56,22],[4,122,18],ART.grey)+I([132,58,22],[68,122,18],ART.cat)+B([63,78,34],[26,140,38],'Continue','pictures')),
 page('pictures','paper',1,
  I([8,5,90],[6,6,78],'Our pictures','bold s8',0,'h2')+
  I([10,24,40],[4,24,40],pol('one','night',W.captions[0]),'pol',-5)+I([60,17,40],[45,50,40],pol('two','hug',W.captions[1]),'pol',3)+I([110,23,40],[5,84,42],pol('three','flowers',W.captions[2]),'pol',-2)+
  I([20,20,20],[12,20,20],'','tape',-9)+I([70,14,20],[56,47,20],'','tape b',5)+I([120,19,20],[14,81,20],'','tape g',-4)+
- I([132,74,20],[58,118,22],ART.camera,'',8)+B([63,79,34],[26,144,38],'Continue','coupons')),
+ I([132,74,20],[58,118,22],ART.camera,'',8)+B([63,79,34],[26,144,38],'Continue','memories')),
+page('memories','paper',1,
+ I([8,5,90],[6,6,78],'More of us','bold s8',0,'h2')+
+ I([10,24,40],[4,23,40],pol('four','hug',W.moreCaptions[0]),'pol',-5)+I([60,13,40],[45,46,41],pol('five','night',W.moreCaptions[1]),'pol tall',2)+I([110,23,40],[5,85,41],pol('six','flowers',W.moreCaptions[2]),'pol',5)+
+ I([20,20,20],[12,19,20],'','tape',-9)+I([70,10,20],[56,43,20],'','tape b',4)+I([120,19,20],[14,82,20],'','tape g',-4)+
+ I([142,8,11],[72,18,12],ART.heart,'',12)+B([63,79,34],[26,144,38],'Continue','coupons')),
 page('coupons','paper',1,
  I([8,5,90],[6,8,78],'A gift for you','bold s8 blue',0,'h2')+I([8,16,70],[6,19,78],'Tap the gift, then tap a coupon to use it.','hand s4')+
  I([60,18,40],[22,30,46],ART.gift,'',0,'button','id="box" aria-label="Open the gift"')+
@@ -73,15 +78,17 @@ page('night','night',0,
  I([88,60,22],[4,122,20],ART.cat,'',-4)+B([10,76,34],[26,146,38],'Start again','gift','light'))
 ].join('');
 
-const ids=[...document.querySelectorAll('.page')].map(p=>p.id),prev={letter:'gift',ask:'letter',oops:'ask',year:'ask',january:'year',song:'january',pictures:'song',coupons:'pictures',award:'coupons',night:'award'};
+const ids=[...document.querySelectorAll('.page')].map(p=>p.id),prev={letter:'gift',ask:'letter',oops:'ask',year:'ask',january:'year',song:'january',pictures:'song',memories:'pictures',coupons:'memories',award:'coupons',night:'award'};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let cur='',noes=0;
 function show(){const id=ids.includes(location.hash.slice(1))?location.hash.slice(1):'gift';if(id===cur)return;
  if(cur)$('#'+cur).classList.remove('on');cur=id;$('#'+id).classList.add('on');$('#back').hidden=id==='gift';
  if(id==='gift'){$('#env').classList.remove('open');busy=0}
+ if(id==='letter'){$('#letterCard').scrollTop=0;more()}
  if(id==='oops')noes++;
  if(id==='ask'){$('#ask [data-go=year]').style.scale=1+Math.min(noes,4)*.07}
  if(id==='year')confetti();if(id==='night')fireworks()}
+const more=()=>{const l=$('#letterCard');$('#more').classList.toggle('gone',l.scrollTop+l.clientHeight>l.scrollHeight-30)};$('#letterCard').addEventListener('scroll',more);addEventListener('resize',more);
 let busy=0;const go=id=>location.hash=id;
 addEventListener('hashchange',show);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
@@ -108,13 +115,25 @@ function tick(t){raf=0;cx.clearRect(0,0,vw,vh);if(cur==='night'&&t-last>620){las
 // Music box: Auld Lang Syne (public domain) as [midi note, beats], or your own file from config.js
 const TUNE=[[60,1],[65,1.5],[65,.5],[65,1],[69,1],[67,1.5],[65,.5],[67,1],[69,1],[65,1.5],[65,.5],[69,1],[72,1],[74,3],[74,1],[72,1.5],[69,.5],[69,1],[65,1],[67,1.5],[65,.5],[67,1],[69,1],[65,1.5],[62,.5],[62,1],[60,1],[65,3],[74,1],[72,1.5],[69,.5],[69,1],[65,1],[67,1.5],[65,.5],[67,1],[74,1],[72,1.5],[69,.5],[69,1],[72,1],[74,3],[74,1],[72,1.5],[69,.5],[69,1],[65,1],[67,1.5],[65,.5],[67,1],[69,1],[65,1.5],[62,.5],[62,1],[60,1],[65,3]];
 const CH={F:[53,57,60],C:[48,55,64],B:[46,53,62]},BARS='FCFBFCBFFCFBFCBF',BT=.72,LEN=66*BT;
-let ac,out,start,next,playing=false,own=W.song?new Audio(W.song):null;if(own){own.loop=true;$('#tune').textContent='Our song'}
+let ac,out,start,next,playing=false,own=W.song?new Audio(W.song):null;if(own){own.currentTime=W.songStart||0;own.onended=()=>{own.currentTime=W.songStart||0;own.play()};$('#tune').textContent='Our song'}
 function note(m,t,v,d){[[1,v],[3,v*.18]].forEach(([k,g])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=440*2**((m-69)/12)*k;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.008);a.gain.exponentialRampToValueAtTime(.0004,t+d/k);o.connect(a).connect(out);o.start(t);o.stop(t+d)})}
 function loop(t){let b=0;for(const [m,l] of TUNE){note(m+12,t+b*BT,.2,2.2);b+=l}[...BARS].forEach((c,i)=>[0,1,2,1].forEach((k,j)=>note(CH[c][k],t+(1+i*4+j)*BT,.075,1.8)))}
-async function toggle(){playing=!playing;
+// Spotify player. Visitors not signed in to Spotify get its 30 second preview, which has no "8 seconds in".
+let spot=null,jumped=false,frac=0;
+const mark=()=>{$('#song').classList.toggle('playing',playing);$('#play').textContent=playing?'Pause':'Play'};
+if(W.spotify&&!own){
+ window.onSpotifyIframeApiReady=api=>{$('#spot').hidden=false;
+  api.createController($('#spot').firstElementChild,{uri:W.spotify,width:'100%',height:innerHeight<760||innerWidth<innerHeight?80:152},c=>{
+   c.addListener('ready',()=>{if(ac)return;spot=c;$('#tune').hidden=true});
+   c.addListener('playback_update',({data:d})=>{
+    if(ac&&!d.isPaused){ac.suspend()}
+    playing=!d.isPaused;frac=d.duration?d.position/d.duration:0;mark();
+    if(playing&&!jumped&&d.duration){jumped=true;if(d.duration>31000&&d.position<W.songStart*1000)c.seek(W.songStart)}})})};
+ const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.head.append(s)}
+async function toggle(){if(spot){spot.togglePlay();return}playing=!playing;
  if(own){try{playing?await own.play():own.pause()}catch{playing=false;$('#tune').textContent='Song file not found. Check config.js'}}
  else{if(!ac){ac=new AudioContext;out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);start=ac.currentTime+.15;next=start+LEN;loop(start)}playing?ac.resume():ac.suspend()}
- $('#song').classList.toggle('playing',playing);$('#play').textContent=playing?'Pause':'Play'}
+ mark()}
 $('#rec').onclick=$('#play').onclick=toggle;
-setInterval(()=>{if(!playing)return;let f;if(own)f=own.currentTime/(own.duration||1);else{if(next-ac.currentTime<1){loop(next);start=next;next+=LEN}f=((ac.currentTime-start+LEN)%LEN)/LEN}$('#prog').style.transform=`scaleX(${f})`},250);
+setInterval(()=>{if(!playing)return;let f;if(spot)f=frac;else if(own)f=own.currentTime/(own.duration||1);else{if(next-ac.currentTime<1){loop(next);start=next;next+=LEN}f=((ac.currentTime-start+LEN)%LEN)/LEN}$('#prog').style.transform=`scaleX(${f})`},250);
 show();
